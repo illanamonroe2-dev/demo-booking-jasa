@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangkas Rapi — Layanan &amp; Reservasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --text: #181816;
+      --muted: #6e6c65;
+      --border: #e5e2dc;
+      --accent: #990000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-pill:hover { border-color: var(--text); }
+    .btn-cart {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 110px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+    .tabs {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .cat-block { margin-bottom: 36px; }
+    .cat-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--text);
+      margin-bottom: 4px;
+    }
+    .cat-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .cat-count { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-info { flex: 1; }
+    .item-name { font-size: 0.98rem; font-weight: 600; margin-bottom: 3px; }
+    .item-desc { font-size: 0.83rem; color: var(--muted); }
+    .item-note { font-size: 0.78rem; font-style: italic; color: var(--accent); margin-top: 4px; }
+    .item.full .item-name,
+    .item.full .item-desc,
+    .item.full .item-price { opacity: 0.45; }
+    .item-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .item-price { font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .btn-add {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-add:hover { background: var(--text); color: #fff; border-color: var(--text); }
+    .qty-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--surface);
+      height: 34px;
+      padding: 0 4px;
+      gap: 6px;
+    }
+    .qty-pill button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      width: 26px;
+      height: 26px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-pill span {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 16px;
+      text-align: center;
+    }
+    .float-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      z-index: 30;
+      font-family: inherit;
+    }
+    .float-bar.show { display: flex; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 22, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .overlay.open { display: flex; }
+    @media (min-width: 600px) { .overlay { align-items: center; padding: 20px; } }
+    .modal {
+      background: var(--bg);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px 16px 0 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    @media (min-width: 600px) { .modal { border-radius: 16px; } }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; }
+    .btn-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .modal-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
+    .modal-foot { padding: 16px 22px 20px; border-top: 1px solid var(--border); background: var(--bg); }
+    .slot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .slot-btn {
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .slot-btn:hover { border-color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      padding: 7px 0;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .field input:focus { outline: none; border-bottom-color: var(--accent); }
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-head span { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .btn-clear {
+      background: none;
+      border: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .total-label { font-size: 0.78rem; letter-spacing: 0.06em; font-weight: 600; }
+    .total-label span { color: var(--muted); font-weight: 400; margin-left: 6px; letter-spacing: 0; }
+    .total-val { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 600; }
+    .btn-wa {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-wa:hover { background: #7a0000; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pangkas Rapi</div>
+      <div class="actions">
+        <button class="btn-pill" id="slotBtn" onclick="openModal('slotModal')">Pilih Jadwal</button>
+        <button class="btn-cart" onclick="openCart()">
+          Reservasi <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">JADWAL &amp; LAYANAN</div>
+    <h1>Paket &amp; Perawatan</h1>
+    <p class="subtitle">Pilih layanan utama atau perawatan tambahan, tentukan jam kedatangan, lalu konfirmasi jadwal lewat WhatsApp.</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="serviceList"></div>
+  </main>
+
+  <button class="float-bar" id="floatBar" onclick="openCart()">
+    <span id="floatSummary">0 layanan · Rp0</span>
+    <span>Lihat Reservasi &rarr;</span>
+  </button>
+
+  <div class="overlay" id="slotModal" onclick="if(event.target===this)closeModal('slotModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Pilih Jadwal Kedatangan</div>
+        <button class="btn-close" onclick="closeModal('slotModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>TANGGAL KUNJUNGAN</label>
+          <input type="date" id="visitDate" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>SLOT JAM TERSEDIA</label>
+          <div class="slot-grid">
+            <button class="slot-btn" onclick="selectSlot('10:00 WIB')">10:00 WIB</button>
+            <button class="slot-btn" onclick="selectSlot('13:00 WIB')">13:00 WIB</button>
+            <button class="slot-btn" onclick="selectSlot('15:30 WIB')">15:30 WIB</button>
+            <button class="slot-btn" onclick="selectSlot('19:00 WIB')">19:00 WIB</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Catatan Reservasi</div>
+        <button class="btn-close" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>JADWAL</label>
+            <input type="text" id="scheduleInput" placeholder="Pilih jam" spellcheck="false" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>ATAS NAMA</label>
+            <input type="text" id="clientName" placeholder="Nama pelanggan" spellcheck="false" />
+          </div>
+        </div>
+        <div class="field">
+          <label>CATATAN LAYANAN</label>
+          <input type="text" id="clientNote" placeholder="Contoh: Potong rapi samping tipis" spellcheck="false" />
+        </div>
+        <div class="list-head">
+          <span>DAFTAR PILIHAN</span>
+          <button class="btn-clear" onclick="clearCart()">Hapus semua</button>
+        </div>
+        <div id="cartItems"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="total-bar">
+          <div class="total-label">TOTAL <span id="modalQty">0 layanan</span></div>
+          <div class="total-val" id="cartTotal">Rp0</div>
+        </div>
+        <button class="btn-wa" onclick="sendWhatsApp()">Kirim Reservasi ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      { id: 1, cat: 'Pangkas', name: 'Potong Rambut Presisi', desc: '45 menit • Konsultasi gaya, gunting & clipper, keramas, dan tonic', price: 45000, full: false },
+      { id: 2, cat: 'Pangkas', name: 'Potong Rambut Pelajar', desc: '35 menit • Potongan rapi harian + bilas handuk hangat', price: 35000, full: false },
+      { id: 3, cat: 'Perawatan', name: 'Rapikan Jenggot & Kumis', desc: '25 menit • Cukur presisi dengan handuk uap dan aftershave', price: 25000, full: false },
+      { id: 4, cat: 'Perawatan', name: 'Creambath & Pijat Kepala', desc: '40 menit • Nutrisi kulit kepala dan relaksasi bahu', price: 50000, full: false },
+      { id: 5, cat: 'Paket Lengkap', name: 'Paket Komplit Rapi', desc: '75 menit • Potong rambut, rapikan jenggot, keramas, dan styling', price: 75000, full: false },
+      { id: 6, cat: 'Paket Lengkap', name: 'Pewarnaan Rambut Natural', desc: '90 menit • Cat hitam/cokelat gelap bebas amonia', price: 110000, full: true }
+    ];
+
+    let activeCat = 'Semua';
+    let cart = {};
+    const formatRp = (n) => 'Rp' + n.toLocaleString('id-ID');
+
+    function getSummary() {
+      let qty = 0, total = 0;
+      Object.keys(cart).forEach((id) => {
+        const s = SERVICES.find((x) => x.id === Number(id));
+        if (s) { qty += cart[id]; total += s.price * cart[id]; }
+      });
+      return { qty, total };
+    }
+
+    function renderTabs() {
+      const cats = ['Semua', ...new Set(SERVICES.map((s) => s.cat))];
+      document.getElementById('tabs').innerHTML = cats.map((c) =>
+        `<button class="tab ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderTabs();
+      renderServices();
+    }
+
+    function renderServices() {
+      const cats = activeCat === 'Semua' ? [...new Set(SERVICES.map((s) => s.cat))] : [activeCat];
+      document.getElementById('serviceList').innerHTML = cats.map((cat) => {
+        const items = SERVICES.filter((s) => s.cat === cat);
+        return `
+          <section class="cat-block">
+            <div class="cat-header">
+              <h2 class="cat-title">${cat}</h2>
+              <span class="cat-count">${String(items.length).padStart(2, '0')}</span>
+            </div>
+            ${items.map((item) => {
+              const q = cart[item.id] || 0;
+              const ctrl = item.full ? '' : (q > 0
+                ? `<div class="qty-pill"><button onclick="changeQty(${item.id},-1)">&minus;</button><span>${q}</span><button onclick="changeQty(${item.id},1)">+</button></div>`
+                : `<button class="btn-add" onclick="changeQty(${item.id},1)" aria-label="Pilih">+</button>`);
+              return `
+                <div class="item ${item.full ? 'full' : ''}">
+                  <div class="item-info">
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-desc">${item.desc}</div>
+                    ${item.full ? '<div class="item-note">Slot hari ini penuh</div>' : ''}
+                  </div>
+                  <div class="item-right">
+                    <span class="item-price">${formatRp(item.price)}</span>
+                    ${ctrl}
+                  </div>
+                </div>`;
+            }).join('')}
+          </section>`;
+      }).join('');
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      syncUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      syncUI();
+    }
+
+    function syncUI() {
+      const { qty, total } = getSummary();
+      document.getElementById('cartCount').textContent = qty;
+      document.getElementById('floatSummary').textContent = `${qty} layanan · ${formatRp(total)}`;
+      document.getElementById('floatBar').classList.toggle('show', qty > 0);
+      renderServices();
+      if (document.getElementById('cartModal').classList.contains('open')) renderCart();
+    }
+
+    function selectSlot(time) {
+      const dateVal = document.getElementById('visitDate').value || 'Hari ini';
+      document.getElementById('slotBtn').textContent = time;
+      document.getElementById('scheduleInput').value = `${dateVal} • ${time}`;
+      closeModal('slotModal');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openCart() { renderCart(); openModal('cartModal'); }
+
+    function renderCart() {
+      const ids = Object.keys(cart).map(Number);
+      const { qty, total } = getSummary();
+      document.getElementById('modalQty').textContent = `${qty} layanan`;
+      document.getElementById('cartTotal').textContent = formatRp(total);
+      const box = document.getElementById('cartItems');
+      if (!ids.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;padding:16px 0;">Belum ada layanan yang dipilih.</p>';
+        return;
+      }
+      box.innerHTML = ids.map((id) => {
+        const s = SERVICES.find((x) => x.id === id);
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">${s.name}</div>
+              <div style="color:var(--muted);font-size:0.8rem;">${formatRp(s.price)}</div>
+            </div>
+            <div class="qty-pill">
+              <button onclick="changeQty(${id},-1)">&minus;</button>
+              <span>${cart[id]}</span>
+              <button onclick="changeQty(${id},1)">+</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function sendWhatsApp() {
+      const ids = Object.keys(cart).map(Number);
+      if (!ids.length) return alert('Pilih minimal 1 layanan terlebih dahulu.');
+      const sched = document.getElementById('scheduleInput').value.trim() || 'Belum dipilih';
+      const name = document.getElementById('clientName').value.trim() || '-';
+      const note = document.getElementById('clientNote').value.trim() || '-';
+      const { total } = getSummary();
+      const lines = ids.map((id) => {
+        const s = SERVICES.find((x) => x.id === id);
+        return `- ${s.name} x${cart[id]} = ${formatRp(s.price * cart[id])}`;
+      });
+      const text = [
+        `RESERVASI PANGKAS RAPI`,
+        `Jadwal: ${sched}`,
+        `Nama: ${name}`,
+        `---`,
+        ...lines,
+        `Catatan: ${note}`,
+        `---`,
+        `Total: ${formatRp(total)}`
+      ].join('\n');
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    renderTabs();
+    renderServices();
+  </script>
+</body>
+</html>
