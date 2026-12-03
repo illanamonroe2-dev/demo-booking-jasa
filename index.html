@@ -109,20 +109,17 @@
       font-weight: 700;
     }
     .day-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 12px;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .day-row::-webkit-scrollbar { display: none; }
     .day-btn {
-      flex: 0 0 auto;
-      padding: 8px 14px;
+      padding: 8px 4px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       cursor: pointer;
       font-family: inherit;
     }
@@ -135,14 +132,15 @@
     .time-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .time-btn {
-      padding: 9px 6px;
+      padding: 8px 2px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
+      white-space: nowrap;
       cursor: pointer;
       font-family: inherit;
     }
