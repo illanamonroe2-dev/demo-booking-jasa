@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kala — Ruang Cukur &amp; Perawatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav-atas">
+    <div class="wadah nav-isi">
+      <a href="#beranda" class="merek">
+        <span class="merek-nama">Kala</span>
+        <span class="merek-sub">Ruang Cukur</span>
+      </a>
+
+      <nav class="nav-tautan" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#kapster">Kapster</a>
+        <a href="#lokasi">Lokasi &amp; Jam</a>
+      </nav>
+
+      <a href="#reservasi" class="btn btn-utama btn-kecil">Buat Jadwal</a>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="wadah">
+        <div class="hero-atas">
+          <div class="hero-kiri">
+            <p class="label-kecil">JL. KEMANG UTARA NO. 18 &middot; JAKARTA SELATAN</p>
+            <h1 class="judul-hero">Potongan rapi,<br><em>tanpa tergesa.</em></h1>
+            <p class="pengantar-hero">
+              Ruang cukur berbasis jadwal dengan satu kursi per sesi. Pilih layanan, tentukan kapster, dan konfirmasi kedatangan langsung lewat WhatsApp tanpa perlu antre di tempat.
+            </p>
+            <div class="aksi-hero">
+              <a href="#layanan" class="btn btn-utama">Pilih Layanan</a>
+              <a href="#reservasi" class="tautan-garis">Langsung ke Reservasi</a>
+            </div>
+          </div>
+
+          <aside class="hero-kanan" aria-label="Ringkasan operasional studio">
+            <div class="papan-editorial">
+              <div class="papan-baris papan-kepala">
+                <span class="label-kecil">STATUS STUDIO</span>
+                <span class="status-buka"><span class="titik-hidup"></span>Buka Hari Ini</span>
+              </div>
+              <div class="papan-baris">
+                <span class="papan-kunci">Jam Operasional</span>
+                <span class="papan-nilai mono">10.00 &ndash; 21.00 WIB</span>
+              </div>
+              <div class="papan-baris">
+                <span class="papan-kunci">Durasi Rata-rata</span>
+                <span class="papan-nilai mono">45 &ndash; 60 menit</span>
+              </div>
+              <div class="papan-baris">
+                <span class="papan-kunci">Sistem Kedatangan</span>
+                <span class="papan-nilai">Prioritas Reservasi</span>
+              </div>
+              <div class="papan-baris">
+                <span class="papan-kunci">Pembayaran</span>
+                <span class="papan-nilai">QRIS, Debit &amp; Tunai</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="pita-fakta" aria-label="Keunggulan layanan">
+          <div class="fakta-item">
+            <span class="fakta-angka mono">01</span>
+            <p>Konsultasi bentuk kepala dan arah tumbuh rambut sebelum gunting dimulai.</p>
+          </div>
+          <div class="fakta-item">
+            <span class="fakta-angka mono">02</span>
+            <p>Sterilisasi alat penuh menggunakan autoclave dan bilah baru di setiap sesi.</p>
+          </div>
+          <div class="fakta-item">
+            <span class="fakta-angka mono">03</span>
+            <p>Termasuk bilas air hangat, pijat bahu ringan, dan seduhan teh dingin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan" class="bagian">
+      <div class="wadah tata-asimetris">
+        <div class="kolom-indeks">
+          <p class="nomor-bagian mono">01 / DAFTAR LAYANAN</p>
+          <h2 class="judul-bagian">Menu Perawatan &amp; Cukur</h2>
+          <p class="ket-bagian">
+            Klik layanan yang diinginkan untuk menghitung estimasi biaya dan waktu pengerjaan secara otomatis.
+          </p>
+
+          <div id="tab-kategori" class="tab-garis" role="tablist" aria-label="Filter kategori layanan">
+            <button type="button" class="tab-item aktif" data-kategori="Semua">Semua</button>
+            <button type="button" class="tab-item" data-kategori="Potong">Potong</button>
+            <button type="button" class="tab-item" data-kategori="Perawatan">Perawatan</button>
+            <button type="button" class="tab-item" data-kategori="Paket">Paket</button>
+          </div>
+        </div>
+
+        <div class="kolom-konten">
+          <div id="daftar-layanan" class="daftar-ledger"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kapster" class="bagian">
+      <div class="wadah tata-asimetris">
+        <div class="kolom-indeks">
+          <p class="nomor-bagian mono">02 / KAPSTER</p>
+          <h2 class="judul-bagian">Tim di Balik Kursi</h2>
+          <p class="ket-bagian">
+            Pilih kapster favoritmu di sini, atau biarkan sistem menyesuaikan dengan jadwal yang tersedia.
+          </p>
+        </div>
+
+        <div class="kolom-konten">
+          <div id="daftar-kapster" class="daftar-ledger"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservasi" class="bagian bagian-reservasi">
+      <div class="wadah tata-asimetris">
+        <div class="kolom-indeks">
+          <p class="nomor-bagian mono">03 / RESERVASI</p>
+          <h2 class="judul-bagian">Atur Jadwal Kedatangan</h2>
+          <p class="ket-bagian">
+            Setelah formulir diisi, ringkasan jadwal langsung disusun rapi dan diteruskan ke WhatsApp admin tanpa biaya pemesanan di muka.
+          </p>
+
+          <div class="ringkasan-terpilih">
+            <div class="ringkasan-kepala">
+              <span class="label-kecil">RINGKASAN SESI</span>
+              <button type="button" id="tombol-reset-pilihan" class="tautan-kecil tersembunyi">Bersihkan</button>
+            </div>
+
+            <div id="daftar-ringkasan" class="daftar-ringkasan">
+              <p class="teks-kosong">Belum ada layanan dipilih. Pilih minimal satu layanan pada daftar di atas.</p>
+            </div>
+
+            <div class="ringkasan-total">
+              <div class="total-baris">
+                <span>Estimasi Durasi</span>
+                <span id="total-durasi" class="mono">0 menit</span>
+              </div>
+              <div class="total-baris total-harga">
+                <span>Total Estimasi</span>
+                <span id="total-harga" class="mono">Rp0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kolom-konten">
+          <form id="form-reservasi" class="form-editorial" novalidate>
+            <div class="baris-form-dua">
+              <div class="bidang-input">
+                <label for="input-nama">Nama Pemesan</label>
+                <input type="text" id="input-nama" required placeholder="Contoh: Dimas Pratama" autocomplete="name">
+              </div>
+
+              <div class="bidang-input">
+                <label for="input-tanggal">Tanggal Kedatangan</label>
+                <input type="date" id="input-tanggal" required>
+              </div>
+            </div>
+
+            <div class="bidang-input">
+              <div class="label-flex">
+                <label>Pilih Slot Waktu (WIB)</label>
+                <span id="info-slot-terpilih" class="mono label-status">Belum dipilih</span>
+              </div>
+              <div id="grid-slot" class="grid-slot" role="radiogroup" aria-label="Pilihan jam kedatangan"></div>
+            </div>
+
+            <div class="baris-form-dua">
+              <div class="bidang-input">
+                <label for="select-kapster">Preferensi Kapster</label>
+                <select id="select-kapster"></select>
+              </div>
+
+              <div class="bidang-input">
+                <label for="input-catatan">Catatan Tambahan (Opsional)</label>
+                <input type="text" id="input-catatan" placeholder="Misal: potongan tipis samping, alergi produk wangi">
+              </div>
+            </div>
+
+            <div class="pratinjau-wa">
+              <div class="pratinjau-kepala">
+                <span class="label-kecil">PRATINJAU PESAN WHATSAPP</span>
+                <button type="button" id="tombol-salin-wa" class="tautan-kecil">Salin Teks</button>
+              </div>
+              <pre id="teks-pratinjau-wa" class="isi-pratinjau-wa"></pre>
+            </div>
+
+            <div class="kaki-form">
+              <p id="pesan-validasi" class="pesan-validasi" role="alert"></p>
+              <button type="submit" class="btn btn-utama btn-besar">Kirim Reservasi ke WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="lokasi" class="bagian bagian-penutup">
+      <div class="wadah tata-asimetris">
+        <div class="kolom-indeks">
+          <p class="nomor-bagian mono">04 / LOKASI &amp; CATATAN</p>
+          <h2 class="judul-bagian">Kunjungi Ruang Kami</h2>
+        </div>
+
+        <div class="kolom-konten">
+          <div class="info-lokasi-grid">
+            <div class="lokasi-blok">
+              <span class="label-kecil">ALAMAT</span>
+              <p class="lokasi-teks">Jl. Kemang Utara No. 18, Lantai 2<br>Mampang Prapatan, Jakarta Selatan 12730</p>
+              <a href="https://maps.google.com/?q=Kemang+Utara+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="tautan-garis">Buka di Google Maps</a>
+            </div>
+
+            <div class="lokasi-blok">
+              <span class="label-kecil">JADWAL BUKA</span>
+              <dl class="jadwal-dl">
+                <div>
+                  <dt>Selasa &ndash; Jumat</dt>
+                  <dd class="mono">10.00 &ndash; 21.00</dd>
+                </div>
+                <div>
+                  <dt>Sabtu &ndash; Minggu</dt>
+                  <dd class="mono">09.00 &ndash; 21.00</dd>
+                </div>
+                <div>
+                  <dt>Senin</dt>
+                  <dd class="mono">Tutup</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="kutipan-baris">
+            <figure class="kutipan-item">
+              <blockquote>&ldquo;Datang tepat jam 14.00 langsung duduk tanpa tunggu. Detail potongan rapi dan suasananya tenang.&rdquo;</blockquote>
+              <figcaption>&mdash; Reza A., Pelanggan sejak 2024</figcaption>
+            </figure>
+            <figure class="kutipan-item">
+              <blockquote>&ldquo;Enak karena dari HP sudah tahu total harga dan lama pengerjaannya sebelum berangkat.&rdquo;</blockquote>
+              <figcaption>&mdash; Bagas W., Kemang</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bawah">
+    <div class="wadah footer-isi">
+      <span>&copy; 2026 Kala Ruang Cukur</span>
+      <span class="mono">Demo Website UMKM &middot; HTML, CSS &amp; JS</span>
+    </div>
+  </footer>
+
+  <div id="bilah-bawah" class="bilah-bawah tersembunyi" aria-live="polite">
+    <div class="wadah bilah-isi">
+      <div class="bilah-meta">
+        <strong id="bilah-jumlah">0 layanan dipilih</strong>
+        <span id="bilah-detail" class="mono">0 menit &middot; Rp0</span>
+      </div>
+      <a href="#reservasi" class="btn btn-terang btn-kecil">Lanjut Reservasi</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
