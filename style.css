@@ -1,279 +1,946 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kala — Ruang Cukur &amp; Perawatan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="nav-atas">
-    <div class="wadah nav-isi">
-      <a href="#beranda" class="merek">
-        <span class="merek-nama">Kala</span>
-        <span class="merek-sub">Ruang Cukur</span>
-      </a>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      <nav class="nav-tautan" aria-label="Navigasi utama">
-        <a href="#layanan">Layanan</a>
-        <a href="#kapster">Kapster</a>
-        <a href="#lokasi">Lokasi &amp; Jam</a>
-      </nav>
+:root {
+  --bg: #f6f4ef;
+  --bg-teduh: #efece5;
+  --bg-gelap: #181715;
+  --tinta: #171614;
+  --tinta-sekunder: #524e47;
+  --tinta-redup: #857f76;
+  --garis: #dcd6ca;
+  --garis-kuat: #b8b0a1;
+  --aksen: #22332a;
+  --aksen-hover: #17241d;
+  --aksen-lunak: #e6ece8;
+  --bahaya: #9b2c2c;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-utama: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-      <a href="#reservasi" class="btn btn-utama btn-kecil">Buat Jadwal</a>
-    </div>
-  </header>
+html {
+  scroll-behavior: smooth;
+}
 
-  <main id="beranda">
-    <section class="hero">
-      <div class="wadah">
-        <div class="hero-atas">
-          <div class="hero-kiri">
-            <p class="label-kecil">JL. KEMANG UTARA NO. 18 &middot; JAKARTA SELATAN</p>
-            <h1 class="judul-hero">Potongan rapi,<br><em>tanpa tergesa.</em></h1>
-            <p class="pengantar-hero">
-              Ruang cukur berbasis jadwal dengan satu kursi per sesi. Pilih layanan, tentukan kapster, dan konfirmasi kedatangan langsung lewat WhatsApp tanpa perlu antre di tempat.
-            </p>
-            <div class="aksi-hero">
-              <a href="#layanan" class="btn btn-utama">Pilih Layanan</a>
-              <a href="#reservasi" class="tautan-garis">Langsung ke Reservasi</a>
-            </div>
-          </div>
+body {
+  font-family: var(--font-utama);
+  background-color: var(--bg);
+  color: var(--tinta);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-          <aside class="hero-kanan" aria-label="Ringkasan operasional studio">
-            <div class="papan-editorial">
-              <div class="papan-baris papan-kepala">
-                <span class="label-kecil">STATUS STUDIO</span>
-                <span class="status-buka"><span class="titik-hidup"></span>Buka Hari Ini</span>
-              </div>
-              <div class="papan-baris">
-                <span class="papan-kunci">Jam Operasional</span>
-                <span class="papan-nilai mono">10.00 &ndash; 21.00 WIB</span>
-              </div>
-              <div class="papan-baris">
-                <span class="papan-kunci">Durasi Rata-rata</span>
-                <span class="papan-nilai mono">45 &ndash; 60 menit</span>
-              </div>
-              <div class="papan-baris">
-                <span class="papan-kunci">Sistem Kedatangan</span>
-                <span class="papan-nilai">Prioritas Reservasi</span>
-              </div>
-              <div class="papan-baris">
-                <span class="papan-kunci">Pembayaran</span>
-                <span class="papan-nilai">QRIS, Debit &amp; Tunai</span>
-              </div>
-            </div>
-          </aside>
-        </div>
+::selection {
+  background-color: var(--aksen);
+  color: #f6f4ef;
+}
 
-        <div class="pita-fakta" aria-label="Keunggulan layanan">
-          <div class="fakta-item">
-            <span class="fakta-angka mono">01</span>
-            <p>Konsultasi bentuk kepala dan arah tumbuh rambut sebelum gunting dimulai.</p>
-          </div>
-          <div class="fakta-item">
-            <span class="fakta-angka mono">02</span>
-            <p>Sterilisasi alat penuh menggunakan autoclave dan bilah baru di setiap sesi.</p>
-          </div>
-          <div class="fakta-item">
-            <span class="fakta-angka mono">03</span>
-            <p>Termasuk bilas air hangat, pijat bahu ringan, dan seduhan teh dingin.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    <section id="layanan" class="bagian">
-      <div class="wadah tata-asimetris">
-        <div class="kolom-indeks">
-          <p class="nomor-bagian mono">01 / DAFTAR LAYANAN</p>
-          <h2 class="judul-bagian">Menu Perawatan &amp; Cukur</h2>
-          <p class="ket-bagian">
-            Klik layanan yang diinginkan untuk menghitung estimasi biaya dan waktu pengerjaan secara otomatis.
-          </p>
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
 
-          <div id="tab-kategori" class="tab-garis" role="tablist" aria-label="Filter kategori layanan">
-            <button type="button" class="tab-item aktif" data-kategori="Semua">Semua</button>
-            <button type="button" class="tab-item" data-kategori="Potong">Potong</button>
-            <button type="button" class="tab-item" data-kategori="Perawatan">Perawatan</button>
-            <button type="button" class="tab-item" data-kategori="Paket">Paket</button>
-          </div>
-        </div>
+.mono {
+  font-family: var(--font-mono);
+}
 
-        <div class="kolom-konten">
-          <div id="daftar-layanan" class="daftar-ledger"></div>
-        </div>
-      </div>
-    </section>
+.wadah {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
 
-    <section id="kapster" class="bagian">
-      <div class="wadah tata-asimetris">
-        <div class="kolom-indeks">
-          <p class="nomor-bagian mono">02 / KAPSTER</p>
-          <h2 class="judul-bagian">Tim di Balik Kursi</h2>
-          <p class="ket-bagian">
-            Pilih kapster favoritmu di sini, atau biarkan sistem menyesuaikan dengan jadwal yang tersedia.
-          </p>
-        </div>
+.label-kecil {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-redup);
+}
 
-        <div class="kolom-konten">
-          <div id="daftar-kapster" class="daftar-ledger"></div>
-        </div>
-      </div>
-    </section>
+.nav-atas {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(246, 244, 239, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--garis);
+}
 
-    <section id="reservasi" class="bagian bagian-reservasi">
-      <div class="wadah tata-asimetris">
-        <div class="kolom-indeks">
-          <p class="nomor-bagian mono">03 / RESERVASI</p>
-          <h2 class="judul-bagian">Atur Jadwal Kedatangan</h2>
-          <p class="ket-bagian">
-            Setelah formulir diisi, ringkasan jadwal langsung disusun rapi dan diteruskan ke WhatsApp admin tanpa biaya pemesanan di muka.
-          </p>
+.nav-isi {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
-          <div class="ringkasan-terpilih">
-            <div class="ringkasan-kepala">
-              <span class="label-kecil">RINGKASAN SESI</span>
-              <button type="button" id="tombol-reset-pilihan" class="tautan-kecil tersembunyi">Bersihkan</button>
-            </div>
+.merek {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
 
-            <div id="daftar-ringkasan" class="daftar-ringkasan">
-              <p class="teks-kosong">Belum ada layanan dipilih. Pilih minimal satu layanan pada daftar di atas.</p>
-            </div>
+.merek-nama {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
 
-            <div class="ringkasan-total">
-              <div class="total-baris">
-                <span>Estimasi Durasi</span>
-                <span id="total-durasi" class="mono">0 menit</span>
-              </div>
-              <div class="total-baris total-harga">
-                <span>Total Estimasi</span>
-                <span id="total-harga" class="mono">Rp0</span>
-              </div>
-            </div>
-          </div>
-        </div>
+.merek-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-redup);
+}
 
-        <div class="kolom-konten">
-          <form id="form-reservasi" class="form-editorial" novalidate>
-            <div class="baris-form-dua">
-              <div class="bidang-input">
-                <label for="input-nama">Nama Pemesan</label>
-                <input type="text" id="input-nama" required placeholder="Contoh: Dimas Pratama" autocomplete="name">
-              </div>
+.nav-tautan {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.85rem;
+  color: var(--tinta-sekunder);
+}
 
-              <div class="bidang-input">
-                <label for="input-tanggal">Tanggal Kedatangan</label>
-                <input type="date" id="input-tanggal" required>
-              </div>
-            </div>
+.nav-tautan a {
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.18s ease;
+}
 
-            <div class="bidang-input">
-              <div class="label-flex">
-                <label>Pilih Slot Waktu (WIB)</label>
-                <span id="info-slot-terpilih" class="mono label-status">Belum dipilih</span>
-              </div>
-              <div id="grid-slot" class="grid-slot" role="radiogroup" aria-label="Pilihan jam kedatangan"></div>
-            </div>
+.nav-tautan a:hover {
+  color: var(--tinta);
+}
 
-            <div class="baris-form-dua">
-              <div class="bidang-input">
-                <label for="select-kapster">Preferensi Kapster</label>
-                <select id="select-kapster"></select>
-              </div>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
 
-              <div class="bidang-input">
-                <label for="input-catatan">Catatan Tambahan (Opsional)</label>
-                <input type="text" id="input-catatan" placeholder="Misal: potongan tipis samping, alergi produk wangi">
-              </div>
-            </div>
+.btn:active {
+  transform: translateY(1px);
+}
 
-            <div class="pratinjau-wa">
-              <div class="pratinjau-kepala">
-                <span class="label-kecil">PRATINJAU PESAN WHATSAPP</span>
-                <button type="button" id="tombol-salin-wa" class="tautan-kecil">Salin Teks</button>
-              </div>
-              <pre id="teks-pratinjau-wa" class="isi-pratinjau-wa"></pre>
-            </div>
+.btn-kecil {
+  padding: 9px 16px;
+  font-size: 0.8rem;
+}
 
-            <div class="kaki-form">
-              <p id="pesan-validasi" class="pesan-validasi" role="alert"></p>
-              <button type="submit" class="btn btn-utama btn-besar">Kirim Reservasi ke WhatsApp</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
+.btn-besar {
+  padding: 14px 26px;
+  font-size: 0.88rem;
+}
 
-    <section id="lokasi" class="bagian bagian-penutup">
-      <div class="wadah tata-asimetris">
-        <div class="kolom-indeks">
-          <p class="nomor-bagian mono">04 / LOKASI &amp; CATATAN</p>
-          <h2 class="judul-bagian">Kunjungi Ruang Kami</h2>
-        </div>
+.btn-utama {
+  background-color: var(--aksen);
+  color: #f6f4ef;
+  border-color: var(--aksen);
+}
 
-        <div class="kolom-konten">
-          <div class="info-lokasi-grid">
-            <div class="lokasi-blok">
-              <span class="label-kecil">ALAMAT</span>
-              <p class="lokasi-teks">Jl. Kemang Utara No. 18, Lantai 2<br>Mampang Prapatan, Jakarta Selatan 12730</p>
-              <a href="https://maps.google.com/?q=Kemang+Utara+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="tautan-garis">Buka di Google Maps</a>
-            </div>
+.btn-utama:hover {
+  background-color: var(--aksen-hover);
+  border-color: var(--aksen-hover);
+}
 
-            <div class="lokasi-blok">
-              <span class="label-kecil">JADWAL BUKA</span>
-              <dl class="jadwal-dl">
-                <div>
-                  <dt>Selasa &ndash; Jumat</dt>
-                  <dd class="mono">10.00 &ndash; 21.00</dd>
-                </div>
-                <div>
-                  <dt>Sabtu &ndash; Minggu</dt>
-                  <dd class="mono">09.00 &ndash; 21.00</dd>
-                </div>
-                <div>
-                  <dt>Senin</dt>
-                  <dd class="mono">Tutup</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
+.btn-terang {
+  background-color: #f6f4ef;
+  color: var(--tinta);
+  border-color: #f6f4ef;
+}
 
-          <div class="kutipan-baris">
-            <figure class="kutipan-item">
-              <blockquote>&ldquo;Datang tepat jam 14.00 langsung duduk tanpa tunggu. Detail potongan rapi dan suasananya tenang.&rdquo;</blockquote>
-              <figcaption>&mdash; Reza A., Pelanggan sejak 2024</figcaption>
-            </figure>
-            <figure class="kutipan-item">
-              <blockquote>&ldquo;Enak karena dari HP sudah tahu total harga dan lama pengerjaannya sebelum berangkat.&rdquo;</blockquote>
-              <figcaption>&mdash; Bagas W., Kemang</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+.btn-terang:hover {
+  background-color: #ffffff;
+}
 
-  <footer class="footer-bawah">
-    <div class="wadah footer-isi">
-      <span>&copy; 2026 Kala Ruang Cukur</span>
-      <span class="mono">Demo Website UMKM &middot; HTML, CSS &amp; JS</span>
-    </div>
-  </footer>
+.tautan-garis {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  padding-bottom: 2px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
 
-  <div id="bilah-bawah" class="bilah-bawah tersembunyi" aria-live="polite">
-    <div class="wadah bilah-isi">
-      <div class="bilah-meta">
-        <strong id="bilah-jumlah">0 layanan dipilih</strong>
-        <span id="bilah-detail" class="mono">0 menit &middot; Rp0</span>
-      </div>
-      <a href="#reservasi" class="btn btn-terang btn-kecil">Lanjut Reservasi</a>
-    </div>
-  </div>
+.tautan-garis:hover {
+  color: var(--aksen);
+  border-color: var(--aksen);
+}
 
-  <script src="app.js"></script>
-</body>
-</html>
+.tautan-kecil {
+  background: none;
+  border: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--tinta-sekunder);
+  border-bottom: 1px solid var(--garis-kuat);
+  padding-bottom: 1px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tautan-kecil:hover {
+  color: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.hero {
+  padding: 72px 0 0;
+}
+
+.hero-atas {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 56px;
+  align-items: end;
+  padding-bottom: 56px;
+}
+
+.judul-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.2vw, 4.9rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin-top: 16px;
+  color: var(--tinta);
+}
+
+.judul-hero em {
+  font-style: italic;
+  color: var(--aksen);
+}
+
+.pengantar-hero {
+  margin-top: 24px;
+  max-width: 520px;
+  font-size: 0.97rem;
+  color: var(--tinta-sekunder);
+  line-height: 1.72;
+}
+
+.aksi-hero {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.papan-editorial {
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--garis);
+}
+
+.papan-baris {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--garis);
+  font-size: 0.83rem;
+}
+
+.papan-baris:last-child {
+  border-bottom: none;
+}
+
+.papan-kepala {
+  padding-top: 14px;
+}
+
+.papan-kunci {
+  color: var(--tinta-redup);
+}
+
+.papan-nilai {
+  color: var(--tinta);
+  font-weight: 500;
+  text-align: right;
+}
+
+.status-buka {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--aksen);
+}
+
+.titik-hidup {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2f7d4b;
+}
+
+.pita-fakta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
+}
+
+.fakta-item {
+  padding: 24px 28px 24px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: var(--tinta-sekunder);
+  border-right: 1px solid var(--garis);
+}
+
+.fakta-item:not(:first-child) {
+  padding-left: 28px;
+}
+
+.fakta-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.fakta-angka {
+  font-size: 0.74rem;
+  color: var(--tinta-redup);
+  padding-top: 2px;
+}
+
+.bagian {
+  padding: 84px 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.bagian-reservasi {
+  background-color: var(--bg-teduh);
+}
+
+.bagian-penutup {
+  border-bottom: none;
+}
+
+.tata-asimetris {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.kolom-indeks {
+  position: sticky;
+  top: 96px;
+}
+
+.nomor-bagian {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--tinta-redup);
+}
+
+.judul-bagian {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+
+.ket-bagian {
+  margin-top: 14px;
+  font-size: 0.87rem;
+  color: var(--tinta-sekunder);
+  line-height: 1.68;
+}
+
+.tab-garis {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid var(--garis);
+}
+
+.tab-item {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0 0 10px;
+  margin-bottom: -1px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--tinta-redup);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.tab-item:hover {
+  color: var(--tinta);
+}
+
+.tab-item.aktif {
+  color: var(--tinta);
+  border-bottom-color: var(--aksen);
+}
+
+.daftar-ledger {
+  border-top: 1px solid var(--tinta);
+}
+
+.baris-layanan {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--garis);
+  padding: 22px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, padding-left 0.18s ease;
+}
+
+.baris-layanan:hover {
+  background-color: rgba(23, 22, 20, 0.028);
+}
+
+.baris-layanan.terpilih {
+  background-color: var(--aksen-lunak);
+  box-shadow: inset 3px 0 0 var(--aksen);
+  padding-left: 18px;
+}
+
+.layanan-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layanan-kepala {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.layanan-nama {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--tinta);
+  letter-spacing: -0.01em;
+}
+
+.layanan-durasi {
+  font-size: 0.74rem;
+  color: var(--tinta-redup);
+}
+
+.layanan-desk {
+  font-size: 0.85rem;
+  color: var(--tinta-sekunder);
+  max-width: 520px;
+}
+
+.layanan-kanan {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.layanan-harga {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.tanda-pilih {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border: 1px solid var(--garis-kuat);
+  border-radius: 2px;
+  color: var(--tinta-sekunder);
+  min-width: 78px;
+  text-align: center;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.baris-layanan.terpilih .tanda-pilih {
+  background-color: var(--aksen);
+  border-color: var(--aksen);
+  color: #f6f4ef;
+}
+
+.baris-kapster {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--garis);
+  padding: 20px 12px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, padding-left 0.18s ease;
+}
+
+.baris-kapster:hover {
+  background-color: rgba(23, 22, 20, 0.028);
+}
+
+.baris-kapster.terpilih {
+  background-color: var(--aksen-lunak);
+  box-shadow: inset 3px 0 0 var(--aksen);
+  padding-left: 18px;
+}
+
+.inisial-kapster {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--garis-kuat);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--tinta);
+  background-color: var(--bg);
+}
+
+.baris-kapster.terpilih .inisial-kapster {
+  background-color: var(--aksen);
+  border-color: var(--aksen);
+  color: #f6f4ef;
+}
+
+.kapster-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kapster-nama {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.kapster-keahlian {
+  font-size: 0.84rem;
+  color: var(--tinta-sekunder);
+}
+
+.kapster-pengalaman {
+  font-size: 0.74rem;
+  color: var(--tinta-redup);
+}
+
+.ringkasan-terpilih {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--tinta);
+}
+
+.ringkasan-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.daftar-ringkasan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--garis);
+}
+
+.teks-kosong {
+  font-size: 0.83rem;
+  color: var(--tinta-redup);
+}
+
+.item-ringkasan {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.ringkasan-total {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.total-baris {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.83rem;
+  color: var(--tinta-sekunder);
+}
+
+.total-harga {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta);
+  padding-top: 4px;
+}
+
+.form-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.baris-form-dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.bidang-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bidang-input label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-sekunder);
+}
+
+.label-flex {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label-status {
+  font-size: 0.75rem;
+  color: var(--aksen);
+}
+
+.bidang-input input,
+.bidang-input select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--garis-kuat);
+  padding: 10px 0;
+  font-size: 0.94rem;
+  color: var(--tinta);
+  border-radius: 0;
+  transition: border-color 0.16s ease;
+}
+
+.bidang-input input::placeholder {
+  color: var(--tinta-redup);
+}
+
+.bidang-input input:focus,
+.bidang-input select:focus {
+  outline: none;
+  border-bottom-color: var(--aksen);
+}
+
+.grid-slot {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: var(--garis);
+  border: 1px solid var(--garis);
+  margin-top: 4px;
+}
+
+.tombol-slot {
+  background-color: var(--bg);
+  border: none;
+  padding: 12px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--tinta-sekunder);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tombol-slot:hover {
+  background-color: #ffffff;
+  color: var(--tinta);
+}
+
+.tombol-slot.aktif {
+  background-color: var(--aksen);
+  color: #f6f4ef;
+}
+
+.pratinjau-wa {
+  border-top: 1px solid var(--garis-kuat);
+  border-bottom: 1px solid var(--garis-kuat);
+  padding: 18px 0;
+}
+
+.pratinjau-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.isi-pratinjau-wa {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.65;
+  color: var(--tinta-sekunder);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.kaki-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pesan-validasi {
+  font-size: 0.82rem;
+  color: var(--bahaya);
+  min-height: 20px;
+}
+
+.info-lokasi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding-top: 8px;
+  padding-bottom: 44px;
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--garis);
+}
+
+.lokasi-blok {
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.lokasi-teks {
+  font-size: 0.94rem;
+  color: var(--tinta-sekunder);
+  line-height: 1.7;
+}
+
+.jadwal-dl {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.jadwal-dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--tinta-sekunder);
+}
+
+.jadwal-dl dd {
+  color: var(--tinta);
+}
+
+.kutipan-baris {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding-top: 36px;
+}
+
+.kutipan-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kutipan-item blockquote {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: var(--tinta);
+}
+
+.kutipan-item figcaption {
+  font-size: 0.8rem;
+  color: var(--tinta-redup);
+}
+
+.footer-bawah {
+  border-top: 1px solid var(--garis);
+  padding: 24px 0 88px;
+  font-size: 0.78rem;
+  color: var(--tinta-redup);
+}
+
+.footer-isi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bilah-bawah {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background-color: var(--bg-gelap);
+  color: #f6f4ef;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bilah-isi {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bilah-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bilah-meta strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bilah-meta span {
+  font-size: 0.76rem;
+  color: #bcb6ab;
+}
+
+.tersembunyi {
+  display: none !important;
+}
+
+@media (max-width: 920px) {
+  .hero-atas,
+  .tata-asimetris {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .kolom-indeks {
+    position: static;
+  }
+
+  .pita-fakta {
+    grid-template-columns: 1fr;
+  }
+
+  .fakta-item {
+    border-right: none;
+    border-bottom: 1px solid var(--garis);
+    padding: 18px 0;
+  }
+
+  .fakta-item:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .fakta-item:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wadah {
+    padding: 0 20px;
+  }
+
+  .nav-tautan {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .bagian {
+    padding: 56px 0;
+  }
+
+  .baris-layanan {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 6px;
+  }
+
+  .layanan-kanan {
+    justify-content: space-between;
+  }
+
+  .baris-form-dua,
+  .info-lokasi-grid,
+  .kutipan-baris {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .grid-slot {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kaki-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
