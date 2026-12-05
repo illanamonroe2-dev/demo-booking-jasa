@@ -47,15 +47,18 @@
             <div class="papan-editorial">
               <div class="papan-baris papan-kepala">
                 <span class="label-kecil">STATUS STUDIO</span>
-                <span class="status-buka"><span class="titik-hidup"></span>Buka Hari Ini</span>
+                <span id="status-studio" class="status-buka">
+                  <span id="titik-status-studio" class="titik-status titik-hidup"></span>
+                  <span id="teks-status-studio">Memeriksa jadwal...</span>
+                </span>
               </div>
               <div class="papan-baris">
-                <span class="papan-kunci">Jam Operasional</span>
-                <span class="papan-nilai mono">10.00 &ndash; 21.00 WIB</span>
+                <span class="papan-kunci">Jam Hari Ini</span>
+                <span id="hero-jam-hari-ini" class="papan-nilai mono">-</span>
               </div>
               <div class="papan-baris">
-                <span class="papan-kunci">Durasi Rata-rata</span>
-                <span class="papan-nilai mono">45 &ndash; 60 menit</span>
+                <span class="papan-kunci">Batas Pesan</span>
+                <span id="hero-batas-pesan" class="papan-nilai mono">Min. 30 mnt sebelum sesi</span>
               </div>
               <div class="papan-baris">
                 <span class="papan-kunci">Sistem Kedatangan</span>
@@ -92,7 +95,7 @@
           <p class="nomor-bagian mono">01 / DAFTAR LAYANAN</p>
           <h2 class="judul-bagian">Menu Perawatan &amp; Cukur</h2>
           <p class="ket-bagian">
-            Klik layanan yang diinginkan untuk menghitung estimasi biaya dan waktu pengerjaan secara otomatis.
+            Klik layanan yang diinginkan untuk menghitung estimasi biaya, durasi pengerjaan, dan ketersediaan slot sebelum jam tutup.
           </p>
 
           <div id="tab-kategori" class="tab-garis" role="tablist" aria-label="Filter kategori layanan">
@@ -131,7 +134,7 @@
           <p class="nomor-bagian mono">03 / RESERVASI</p>
           <h2 class="judul-bagian">Atur Jadwal Kedatangan</h2>
           <p class="ket-bagian">
-            Setelah formulir diisi, ringkasan jadwal langsung disusun rapi dan diteruskan ke WhatsApp admin tanpa biaya pemesanan di muka.
+            Slot waktu menyesuaikan jam buka hari yang dipilih, jam sekarang, serta total durasi layananmu.
           </p>
 
           <div class="ringkasan-terpilih">
@@ -145,6 +148,10 @@
             </div>
 
             <div class="ringkasan-total">
+              <div class="total-baris">
+                <span>Estimasi Waktu</span>
+                <span id="ringkasan-jam-sesi" class="mono">-</span>
+              </div>
               <div class="total-baris">
                 <span>Estimasi Durasi</span>
                 <span id="total-durasi" class="mono">0 menit</span>
@@ -166,7 +173,10 @@
               </div>
 
               <div class="bidang-input">
-                <label for="input-tanggal">Tanggal Kedatangan</label>
+                <div class="label-flex">
+                  <label for="input-tanggal">Tanggal Kedatangan</label>
+                  <span id="info-jam-tanggal" class="mono label-meta"></span>
+                </div>
                 <input type="date" id="input-tanggal" required>
               </div>
             </div>
@@ -176,7 +186,10 @@
                 <label>Pilih Slot Waktu (WIB)</label>
                 <span id="info-slot-terpilih" class="mono label-status">Belum dipilih</span>
               </div>
+
+              <div id="info-slot-peringatan" class="info-slot-peringatan tersembunyi" role="status"></div>
               <div id="grid-slot" class="grid-slot" role="radiogroup" aria-label="Pilihan jam kedatangan"></div>
+              <p id="catatan-slot" class="catatan-slot tersembunyi"></p>
             </div>
 
             <div class="baris-form-dua">
@@ -187,7 +200,7 @@
 
               <div class="bidang-input">
                 <label for="input-catatan">Catatan Tambahan (Opsional)</label>
-                <input type="text" id="input-catatan" placeholder="Misal: potongan tipis samping, alergi produk wangi">
+                <input type="text" id="input-catatan" placeholder="Contoh: tipis samping, tanpa pomade">
               </div>
             </div>
 
@@ -201,7 +214,7 @@
 
             <div class="kaki-form">
               <p id="pesan-validasi" class="pesan-validasi" role="alert"></p>
-              <button type="submit" class="btn btn-utama btn-besar">Kirim Reservasi ke WhatsApp</button>
+              <button type="submit" id="tombol-kirim-wa" class="btn btn-utama btn-besar">Kirim Reservasi ke WhatsApp</button>
             </div>
           </form>
         </div>
@@ -225,20 +238,7 @@
 
             <div class="lokasi-blok">
               <span class="label-kecil">JADWAL BUKA</span>
-              <dl class="jadwal-dl">
-                <div>
-                  <dt>Selasa &ndash; Jumat</dt>
-                  <dd class="mono">10.00 &ndash; 21.00</dd>
-                </div>
-                <div>
-                  <dt>Sabtu &ndash; Minggu</dt>
-                  <dd class="mono">09.00 &ndash; 21.00</dd>
-                </div>
-                <div>
-                  <dt>Senin</dt>
-                  <dd class="mono">Tutup</dd>
-                </div>
-              </dl>
+              <dl id="daftar-jadwal-buka" class="jadwal-dl"></dl>
             </div>
           </div>
 
